@@ -1,0 +1,6 @@
+const mod = await import('https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.min.js');
+const ethers = mod.ethers ?? mod;
+const caddr = import.meta.env.VITE_CONTRACT_ADDRESS;
+const p = new ethers.BrowserProvider(window.ethereum); const s = await p.getSigner();
+const abi = (await (await fetch('/src/abi.json')).json()).abi; const c = new ethers.Contract(caddr, abi, s);
+await (await c.setApprovalForAll(await c.getAddress(), true)).wait();
