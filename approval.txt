@@ -1,6 +1,31 @@
-const mod = await import('https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.min.js');
-const ethers = mod.ethers ?? mod;
-const caddr = import.meta.env.VITE_CONTRACT_ADDRESS;
-const p = new ethers.BrowserProvider(window.ethereum); const s = await p.getSigner();
-const abi = (await (await fetch('/src/abi.json')).json()).abi; const c = new ethers.Contract(caddr, abi, s);
-await (await c.setApprovalForAll(await c.getAddress(), true)).wait();
+(async () => {
+  // request switch to Hardhat (31337)
+  try {
+    await window.ethereum.request({
+      method: 'wallet_switchEthereumChain',
+      params: [{ chainId: '0x7A69' }], // 31337
+    });
+  } catch (e) {
+    if (e.code === 4902) {
+      // chain not added yet → add it
+      await window.ethereum.request({
+        method: 'wallet_addEthereumChain',
+        params: [{
+          chainId: '0x7A69',
+          chainName: 'Hardhat Localhost',
+          nativeCurrency: { name:'ETH', symbol:'ETH', decimals:18 },
+          rpcUrls: ['http://127.0.0.1:8545'],
+        }],
+      });
+    } else {
+      console.error(e);
+    }
+  }
+
+  // sanity check
+  const mod = await import('https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.min.js');
+  const ethers = mod.ethers ?? mod;
+  const p = new ethers.BrowserProvider(window.ethereum);
+  const net = await p.getNetwork();
+  console.log('ChainId (dec):', Number(net.chainId)); // should be 31337 now
+})();
