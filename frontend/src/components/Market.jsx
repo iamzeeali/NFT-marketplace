@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { ethers, Contract } from "ethers";
-import { fetchAssets, markSold, recordOwnership } from "../api";
+import {
+  fetchAssets,
+  fetchOwnerships,
+  markSold,
+  recordOwnership,
+} from "../api";
 
 export default function Market({
   provider,
@@ -25,6 +30,11 @@ export default function Market({
       }
     })();
   }, []);
+
+  // const onHistory = (assetId) => {
+  // const data =  fetchOwnerships(assetId)
+  // setOwner()
+  // }
 
   async function assertValidContract(p, addr) {
     const code = await p.getCode(addr);
@@ -278,11 +288,11 @@ export default function Market({
         marginTop: 12,
       }}
     >
-      <div style={{ fontWeight: 600, marginBottom: 8 }}>
-        Marketplace {role === "buyer" ? "" : "(Buyer only)"}
-      </div>
+      <h5 style={{ fontWeight: 600, marginBottom: 8 }}>
+        BAZAR {role === "buyer" ? "" : "(Buyer only)"}
+      </h5>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 2 }}>
         {items.length === 0 && (
           <div style={{ opacity: 0.6 }}>
             No items yet. List something as Seller.
@@ -333,12 +343,18 @@ export default function Market({
               <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>
                 {a.description}
               </div>
-              <div style={{ fontSize: 13, marginTop: 6 }}>
-                <b>Price (MONEY):</b> {a.price}
+              <div style={{ fontSize: 11, marginTop: 6 }}>
+                <b>Price:</b> {a.price}
               </div>
-              <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>
-                Owner:{" "}
-                {a.owner ? `${a.owner.slice(0, 6)}…${a.owner.slice(-4)}` : "—"}
+              <div
+                style={{
+                  fontSize: 10,
+                  opacity: 0.9,
+                  marginTop: 2,
+                  color: "blue",
+                }}
+              >
+                Owner: {a.owner}
               </div>
             </div>
 
@@ -348,7 +364,7 @@ export default function Market({
               style={{ marginTop: 10, width: "100%" }}
               className="btn btn-primary"
             >
-              {disabled ? "Select Buyer role" : a.listed ? "Buy" : "Not listed"}
+              {disabled ? "Select Buyer role" : a.listed ? "Buy" : "Sold out!"}
             </button>
           </div>
         ))}

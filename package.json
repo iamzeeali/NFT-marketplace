@@ -6,10 +6,10 @@
     "frontend"
   ],
   "devDependencies": {
-    "hardhat": "^2.22.8",
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "@openzeppelin/contracts": "^5.0.2",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.26.2"
   },
   "scripts": {
     "chain": "npx hardhat node",
@@ -17,5 +17,8 @@
     "deploy:local": "npx hardhat run scripts/deploy.js --network localhost",
     "deploy:sepolia": "npx hardhat run scripts/deploy.js --network sepolia",
     "deploy:amoy": "npx hardhat run scripts/deploy.js --network amoy"
+  },
+  "dependencies": {
+    "solc": "^0.8.24"
   }
 }

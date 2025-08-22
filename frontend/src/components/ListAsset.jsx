@@ -115,9 +115,9 @@ export default function ListAsset({
         marginTop: 12,
       }}
     >
-      <div style={{ fontWeight: 600, marginBottom: 8 }}>
+      <h5 style={{ fontWeight: 600, marginBottom: 8 }}>
         List Asset {role === "seller" ? "" : "(Seller only)"}
-      </div>
+      </h5>
 
       <div style={{ display: "grid", gap: 8, gridTemplateColumns: "1fr 1fr" }}>
         <input
@@ -126,10 +126,19 @@ export default function ListAsset({
           value={form.name}
           onChange={onChange}
           className="form-control"
+          required
+        />
+        <input
+          name="price"
+          placeholder="Price in MONEY"
+          value={form.price}
+          onChange={onChange}
+          className="form-control"
+          required
         />
         <input
           name="image"
-          placeholder="Image URL (optional)"
+          placeholder="Image URL"
           value={form.image}
           onChange={onChange}
           className="form-control"
@@ -141,19 +150,13 @@ export default function ListAsset({
           onChange={onChange}
           className="form-control"
         />
-        <input
-          name="price"
-          placeholder="Price in MONEY (e.g. 10)"
-          value={form.price}
-          onChange={onChange}
-          className="form-control"
-        />
       </div>
 
       <button
         onClick={list}
         disabled={disabled || !provider || !address}
         style={{ marginTop: 10 }}
+        className="btn btn-primary btn-block my-1"
       >
         {disabled ? "Set role to Seller" : "List"}
       </button>

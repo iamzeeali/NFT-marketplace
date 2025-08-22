@@ -34,70 +34,70 @@ export default function App() {
   return (
     <div
       style={{
-        maxWidth: 980,
-        margin: "30px auto",
         fontFamily: "system-ui, sans-serif",
       }}
     >
-      <h1>NFT MARKETPLACE PoC</h1>
-
-      <AccountsPanel
-        onProviderReady={async (p) => {
-          setProvider(p);
-          const accs = await p.send("eth_requestAccounts", []);
-          setActiveAddr(accs[0] || null);
+      <h1
+        className="navbar navbar-expand-lg bg-primary text-white px-4"
+        style={{ fontSize: "20px" }}
+      >
+        <img src="/nft.png" alt="NFT" width={30} className="mx-3" /> NFT Bazar
+      </h1>
+      <div
+        style={{
+          padding: "0 15%",
         }}
-      />
+      >
+        <AccountsPanel
+          onProviderReady={async (p) => {
+            setProvider(p);
+            const accs = await p.send("eth_requestAccounts", []);
+            setActiveAddr(accs[0] || null);
+          }}
+        />
 
-      {!provider && <div>Please install/connect MetaMask.</div>}
+        {!provider && <div>Please install/connect MetaMask.</div>}
 
-      {provider && (
-        <>
-          <div style={{ marginBottom: 12, fontSize: 13, opacity: 0.8 }}>
-            Active address:{" "}
-            {activeAddr
-              ? `${activeAddr.slice(0, 6)}…${activeAddr.slice(-4)}`
-              : "—"}{" "}
-            • Role: {role || "—"}
-          </div>
-
-          {/* Airdrop & Money purchase are actions for whoever is active (often buyer) */}
-          <RegisterAirdrop address={activeAddr} />
-          <BuyMoneyTokens
+        {provider && (
+          <>
+            {/* Airdrop & Money purchase are actions for whoever is active (often buyer) */}
+            <RegisterAirdrop address={activeAddr} />
+            {/* <BuyMoneyTokens
             provider={provider}
             address={activeAddr}
             contractAddress={CONTRACT_ADDRESS}
             abi={ABI}
             disabled={!!roleMismatch}
-          />
+          /> */}
 
-          {/* Seller-only: ListAsset (block if not seller or mismatch) */}
-          <ListAsset
-            provider={provider}
-            address={activeAddr}
-            contractAddress={CONTRACT_ADDRESS}
-            abi={ABI}
-            disabled={role !== "seller" || !!roleMismatch}
-            role={role}
-          />
+            {/* Seller-only: ListAsset (block if not seller or mismatch) */}
+            <ListAsset
+              provider={provider}
+              address={activeAddr}
+              contractAddress={CONTRACT_ADDRESS}
+              abi={ABI}
+              disabled={role !== "seller" || !!roleMismatch}
+              role={role}
+            />
 
-          {/* Buyer-only: Market buy (block if not buyer or mismatch) */}
-          <Market
-            provider={provider}
-            address={activeAddr}
-            contractAddress={CONTRACT_ADDRESS}
-            abi={ABI}
-            disabled={role !== "buyer" || !!roleMismatch}
-            role={role}
-          />
+            {/* Buyer-only: Market buy (block if not buyer or mismatch) */}
+            <Market
+              provider={provider}
+              address={activeAddr}
+              contractAddress={CONTRACT_ADDRESS}
+              abi={ABI}
+              disabled={role !== "buyer" || !!roleMismatch}
+              role={role}
+            />
 
-          {roleMismatch && (
-            <div style={{ marginTop: 10, color: "#b91c1c" }}>
-              Switch MetaMask to the {role} address before continuing.
-            </div>
-          )}
-        </>
-      )}
+            {roleMismatch && (
+              <div style={{ marginTop: 10, color: "#b91c1c" }}>
+                Switch MetaMask to the {role} address before continuing.
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

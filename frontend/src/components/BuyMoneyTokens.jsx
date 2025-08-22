@@ -20,13 +20,17 @@ export default function BuyMoneyTokens({
 
   return (
     <div style={{ border: "1px solid #ddd", padding: 12, marginBottom: 12 }}>
-      <h3>Buy MONEY with ETH/MATIC</h3>
+      <h3>Buy MONEY with ETH</h3>
       <input
         value={valueEth}
         onChange={(e) => setValueEth(e.target.value)}
+        className="form-control"
       />{" "}
-      ETH
-      <button onClick={buy} disabled={!address}>
+      <button
+        onClick={buy}
+        disabled={!address}
+        className="btn btn-primary btn-block my-1"
+      >
         Buy
       </button>
       {tx && <div>Tx: {tx}</div>}

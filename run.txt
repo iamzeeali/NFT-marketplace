@@ -1,0 +1,9 @@
+npx hardhat node
+
+npx hardhat compile
+npx hardhat run scripts/deploy.js --network localhost
+
+cp artifacts/contracts/Marketplace1155.sol/Marketplace1155.json backend/src/eth/abi.json
+
+export NODE_TLS_REJECT_UNAUTHORIZED=0
+npx hardhat compile

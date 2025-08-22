@@ -50,6 +50,7 @@ export default function AccountsPanel({ onProviderReady }) {
   const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—");
   const isLocalhost = useMemo(() => {
     // Hardhat localhost chainId is 0x7a69 (31337)
+    console.log(chainId);
     return chainId && chainId.toLowerCase() === "0x7a69";
   }, [chainId]);
 
@@ -90,14 +91,14 @@ export default function AccountsPanel({ onProviderReady }) {
           marginBottom: 8,
         }}
       >
-        <div style={{ fontWeight: 600 }}>Accounts & Roles</div>
+        <h5>Accounts & Roles</h5>
         <div style={{ fontSize: 12, opacity: 0.7 }}>
           Chain: {chainId || "—"} {isLocalhost ? "(Localhost 8545)" : ""}
         </div>
       </div>
 
       <div style={{ fontSize: 13, marginBottom: 8 }}>
-        Active MetaMask account: <b>{short(active)}</b>
+        Active MetaMask account: <b>{active}</b>
       </div>
 
       <div
@@ -113,16 +114,16 @@ export default function AccountsPanel({ onProviderReady }) {
           onClick={mapActiveToSeller}
           disabled={!active}
         >
-          Use Active as Seller
+          Use as Seller
         </button>
         <button
           className="btn btn-primary"
           onClick={mapActiveToBuyer}
           disabled={!active}
         >
-          Use Active as Buyer
+          Use as Buyer
         </button>
-        <button
+        {/* <button
           className="btn btn-primary"
           onClick={() => setRole("seller")}
           disabled={!sellerAddr}
@@ -135,7 +136,7 @@ export default function AccountsPanel({ onProviderReady }) {
           disabled={!buyerAddr}
         >
           Switch role → Buyer
-        </button>
+        </button> */}
       </div>
 
       <div style={{ display: "grid", gap: 4, fontSize: 13 }}>
